@@ -9,7 +9,9 @@ phcal \- simple RPN calculator, with hex and decimal display
 
 .SH DESCRIPTION
 .I phcal
-is a calculator vaguely similar to dc(1), but simpler. It features:
+is a calculator vaguely similar to dc(1), but simpler
+and with more bias towards bit-manipulation.
+It features:
 
 .RS
 display of all numbers as hexadecimal and decimal, plus negative hex and decimal if
@@ -60,13 +62,17 @@ decimal. If a number can be interpreted as negative (MSB set, two's
 complement), it is also printed in that form.
 
 The special
-.BR c
-operator clears the stack.
+.B c
+operator clears the stack,
+.B d
+duplicates the top value, and
+.B r
+swaps the two top values.
 
 .SH BUGS
 Unrecognised input characters are silently ignored, instead of giving a warning.
 
-In fact, nothing can make
+In fact, almost nothing can make
 .I phcal
 issue a warning.
 
@@ -76,7 +82,7 @@ trusted on all architectures.
 
 Only tested on Intel x86 and SPARC.
 .B Will
-fail on more exotic architectures.
+fail to give the expected results on more exotic architectures.
 
 .SH AUTHOR
 Jörgen Grahn <jgrahn@algonet.se>

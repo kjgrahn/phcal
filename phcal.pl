@@ -1,6 +1,6 @@
 #!/usr/bin/perl -w  # -*- perl -*-
 #
-# $Id: phcal.pl,v 1.1 2002-03-02 21:55:25 grahn Exp $
+# $Id: phcal.pl,v 1.2 2002-04-20 20:03:30 grahn Exp $
 # $Name:  $
 #
 # Copyright (c) 2002 Jörgen Grahn <jgrahn@algonet.se>
@@ -85,6 +85,17 @@ while(<>) {
 	}
 	elsif(s/^[Cc]//) {	# clear stack
 	    @stack = ();
+	}
+	elsif(s/^[Dd]//) {	# duplicate top
+	    my $a = pop @stack;
+	    push @stack, $a;
+	    push @stack, $a;
+	}
+	elsif(s/^[Rr]//) {	# swap top
+	    my $a = pop @stack;
+	    my $b = pop @stack;
+	    push @stack, $a;
+	    push @stack, $b;
 	}
 	else {
 	    last;
