@@ -1,6 +1,6 @@
 %{
     static const char rcsid[] =
-"$Id: phcal.lex,v 1.2 1998-01-12 20:54:27 grahn Exp $";
+"$Id: phcal.lex,v 1.3 1998-01-13 21:15:40 grahn Exp $";
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -25,7 +25,7 @@
 #define TOKEN_AND (11)
 #define TOKEN_OR (12)
 #define TOKEN_XOR (13)
-#define TOKEN_NOT (14)
+#define TOKEN_INV (14)
 
 #define TOKEN_MAX_TOKEN (TOKEN_NOT)
 
@@ -35,14 +35,19 @@ typedef struct
     union
     {
 	long sval;
-	long usval;
+	unsigned long usval;
     } u;
 } Token;
+
+#define T_TYPE(n)  (stack[(n)].type)
+#define T_SVAL(n)  (stack[(n)].u.sval)
+#define T_USVAL(n) (stack[(n)].u.usval)
 
 #define STACKSIZE (400)
 
 static Token stack[STACKSIZE];
 static int stacktop = 0;
+static unsigned long tmp;
 
 static void stackprint(void);
 
@@ -57,13 +62,11 @@ static void stackprint(void);
 
     if(yytext[0]=='$')
     {
-	stack[stacktop].u.usval =
-	    strtoul(yytext+1, NULL, 16);
+	T_USVAL(stacktop) = strtoul(yytext+1, NULL, 16);
     }
     else /* "0x" */
     {
-	stack[stacktop].u.usval =
-	    strtoul(yytext+2, NULL, 16);
+	T_USVAL(stacktop) = strtoul(yytext+2, NULL, 16);
     }	
 
     stacktop++;
@@ -71,14 +74,127 @@ static void stackprint(void);
 
 [0-9]+ {
 
-    stack[stacktop].type = TOKEN_ULONG;
-
-    stack[stacktop].u.usval =
-	strtoul(yytext, NULL, 10);
+    T_TYPE(stacktop) = TOKEN_ULONG;
+    T_USVAL(stacktop) = strtoul(yytext, NULL, 10);
 
     stacktop++;
 }
 
+\+ {
+
+    if(stacktop>=2)
+    {
+	tmp = T_USVAL(stacktop-2) + T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+\- {
+
+    if(stacktop>=2)
+    {
+	tmp = T_USVAL(stacktop-2) - T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+\* {
+
+    if(stacktop>=2)
+    {
+	tmp = T_USVAL(stacktop-2) * T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+\/ {
+
+    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    {
+	tmp = T_USVAL(stacktop-2) / T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+\% {
+
+    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    {
+	tmp = T_USVAL(stacktop-2) % T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+~ {
+
+    if(stacktop>=1)
+    {
+	T_SVAL(stacktop-1) = -T_SVAL(stacktop-1);
+    }
+}
+
+\> {
+    
+    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    {
+	tmp = T_USVAL(stacktop-2) >> T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+\< {
+    
+    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    {
+	tmp = T_USVAL(stacktop-2) << T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+& {
+    
+    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    {
+	tmp = T_USVAL(stacktop-2) & T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+\| {
+    
+    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    {
+	tmp = T_USVAL(stacktop-2) | T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+\^ {
+    
+    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    {
+	tmp = T_USVAL(stacktop-2) ^ T_USVAL(stacktop-1);
+	T_USVAL(stacktop-2) = tmp;
+	stacktop--;
+    }
+}
+
+! {
+
+    if(stacktop>=1)
+    {
+	T_USVAL(stacktop-1) = ~T_USVAL(stacktop-1);
+    }
+}
 
 c  {
     
@@ -130,10 +246,23 @@ static void stackprint(void)
 	    printf("%3d: %s\n", i, "not implemented");
 	    break;
 	case TOKEN_ULONG:
-	    printf("%3d: $%08lx %10lu\n",
-		   i,
-		   stack[i].u.sval,
-		   stack[i].u.sval);
+	    if(stack[i].u.sval<0)
+	    {
+		printf("%2d: $%08lx %10lu  -$%08lx %ld\n",
+		       i,
+		       stack[i].u.usval,
+		       stack[i].u.usval,
+		       -stack[i].u.sval,
+		       stack[i].u.sval
+		       );
+	    }
+	    else
+	    {
+		printf("%2d: $%08lx %10lu\n",
+		       i,
+		       stack[i].u.usval,
+		       stack[i].u.usval);
+	    }
 	    break;
 	case TOKEN_PLUS:
 	case TOKEN_MINUS:
@@ -146,7 +275,7 @@ static void stackprint(void)
 	case TOKEN_AND:
 	case TOKEN_OR:
 	case TOKEN_XOR:
-	case TOKEN_NOT:
+	case TOKEN_INV:
 	    printf("%d: %s\n", i, "error - operator");
 	    break;
 	}
