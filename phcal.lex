@@ -1,6 +1,6 @@
 %{
     static const char rcsid[] =
-"$Id: phcal.lex,v 1.3 1998-01-13 21:15:40 grahn Exp $";
+"$Id: phcal.lex,v 1.4 1998-02-17 17:56:51 grahn Exp $";
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -140,7 +140,7 @@ static void stackprint(void);
 
 \> {
     
-    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    if(stacktop>=2)
     {
 	tmp = T_USVAL(stacktop-2) >> T_USVAL(stacktop-1);
 	T_USVAL(stacktop-2) = tmp;
@@ -150,7 +150,7 @@ static void stackprint(void);
 
 \< {
     
-    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    if(stacktop>=2)
     {
 	tmp = T_USVAL(stacktop-2) << T_USVAL(stacktop-1);
 	T_USVAL(stacktop-2) = tmp;
@@ -160,7 +160,7 @@ static void stackprint(void);
 
 & {
     
-    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    if(stacktop>=2)
     {
 	tmp = T_USVAL(stacktop-2) & T_USVAL(stacktop-1);
 	T_USVAL(stacktop-2) = tmp;
@@ -170,7 +170,7 @@ static void stackprint(void);
 
 \| {
     
-    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    if(stacktop>=2)
     {
 	tmp = T_USVAL(stacktop-2) | T_USVAL(stacktop-1);
 	T_USVAL(stacktop-2) = tmp;
@@ -180,7 +180,7 @@ static void stackprint(void);
 
 \^ {
     
-    if(stacktop>=2 && T_USVAL(stacktop-1)!=0)
+    if(stacktop>=2)
     {
 	tmp = T_USVAL(stacktop-2) ^ T_USVAL(stacktop-1);
 	T_USVAL(stacktop-2) = tmp;
