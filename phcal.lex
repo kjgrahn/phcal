@@ -1,6 +1,6 @@
 %{
     static const char rcsid[] =
-"$Id: phcal.lex,v 1.1 1998-01-12 20:42:29 grahn Exp $";
+"$Id: phcal.lex,v 1.2 1998-01-12 20:54:27 grahn Exp $";
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -124,13 +124,16 @@ static void stackprint(void)
 	switch(stack[i].type)
 	{
 	case TOKEN_ERR:
-	    printf("%d: %s\n", i, "error");
+	    printf("%3d: %s\n", i, "error");
 	    break;
 	case TOKEN_LONG:
-	    printf("%d: %s\n", i, "not implemented");
+	    printf("%3d: %s\n", i, "not implemented");
 	    break;
 	case TOKEN_ULONG:
-	    printf("%d: %08ux %010ud\n", i, stack[i].u.sval);
+	    printf("%3d: $%08lx %10lu\n",
+		   i,
+		   stack[i].u.sval,
+		   stack[i].u.sval);
 	    break;
 	case TOKEN_PLUS:
 	case TOKEN_MINUS:
