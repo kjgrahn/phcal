@@ -1,0 +1,95 @@
+.TH phcal 1 "24 Oct 1993"
+.SH NAME
+phcal \- simple RPN calculator, with hex and decimal display
+
+.SH SYNOPSIS
+.B phcal
+
+.SH DESCRIPTION
+.I phcal
+is a calculator vaguely similar to dc(1), but simpler. It features:
+
+.RS
+display of all numbers as hexadecimal and decimal, plus negative hex and decimal if
+the number can be interpreted as negative
+
+32-bit integer values only
+
+ten binary operators, two unary operators
+
+reverse-polish notation
+.RE
+
+Numbers are entered unsigned, either as decimal, or hexadecimal using
+the $ or 0x prefix. Numbers end up on a stack, which is manipulated by
+the operators.
+
+.PP
+Binary operators:
+.TP
+.BR + , - , * , /
+The obvious.
+
+.TP
+.BR %
+Modulo.
+
+.TP
+.BR & , | , ^
+Bit-wise AND, OR, XOR.
+
+.TP
+.BR < , >
+Unsigned left and right shifts.
+
+.PP
+Unary operators:
+.TP
+.BR ~
+Two's complement.
+
+.TP
+.BR !
+Bit-wise inverse.
+
+.PP
+Newline causes the entire stack to be printed, as hexadecimal and
+decimal. If a number can be interpreted as negative (MSB set, two's
+complement), it is also printed in that form.
+
+The special
+.BR c
+operator clears the stack.
+
+.SH OPTIONS
+N/A.
+
+.SH FILES
+N/A.
+
+.SH ENVIRONMENT
+N/A.
+
+.SH DIAGNOSTICS
+N/A.
+
+.SH BUGS
+Unrecognised input characters are silently ignored, instead of giving a warning.
+
+In fact, nothing can make
+.I phcal
+issue a warning.
+
+Operations (especially shifts and multiplication/division) on negative
+numbers are done in a stupid manner, and the results can not always be
+trusted on all architectures.
+
+Only tested on Intel x86 and SPARC.
+.B Will
+fail on more exotic architectures.
+
+.SH AUTHOR
+Jorgen Grahn <jorgen.grahn@opensoftware.se>
+
+.SH "SEE ALSO"
+dc(1)
