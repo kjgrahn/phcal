@@ -1,14 +1,16 @@
-# $Id: Makefile,v 1.2 2000-07-17 11:11:31 grahn Exp $
+# $Id: Makefile,v 1.3 2000-07-17 11:15:05 grahn Exp $
 
 CC = gcc
 CFLAGS = -ansi
 
 INSTALLBASE = /usr/local
 
-all: phcal
+OUTS=phcal
+
+all: $(OUTS)
 
 phcal: phcal.o
-	gcc -o phcal phcal.o -lfl
+	gcc -o phcal $^ -lfl
 
 phcal.o: phcal.c
 
