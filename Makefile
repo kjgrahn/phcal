@@ -1,6 +1,8 @@
-# $Id: Makefile,v 1.4 2002-03-02 21:55:25 grahn Exp $
+# $Id: Makefile,v 1.5 2002-06-15 12:38:35 grahn Exp $
 
 INSTALLBASE = /usr/local
+
+all:
 
 install: phcal.pl phcal.1
 	install -m755 phcal.pl $(INSTALLBASE)/bin/phcal
