@@ -4,6 +4,8 @@ phcal \- simple RPN calculator, with hex and decimal display
 
 .SH SYNOPSIS
 .B phcal
+.I file
+.B ...
 
 .SH DESCRIPTION
 .I phcal
@@ -46,7 +48,7 @@ Unsigned left and right shifts.
 Unary operators:
 .TP
 .BR ~
-Two's complement.
+Two's complement (a little non-intuitive).
 
 .TP
 .BR !
@@ -60,18 +62,6 @@ complement), it is also printed in that form.
 The special
 .BR c
 operator clears the stack.
-
-.SH OPTIONS
-N/A.
-
-.SH FILES
-N/A.
-
-.SH ENVIRONMENT
-N/A.
-
-.SH DIAGNOSTICS
-N/A.
 
 .SH BUGS
 Unrecognised input characters are silently ignored, instead of giving a warning.
@@ -89,7 +79,7 @@ Only tested on Intel x86 and SPARC.
 fail on more exotic architectures.
 
 .SH AUTHOR
-Jorgen Grahn <jgrahn@algonet.se>
+Jörgen Grahn <jgrahn@algonet.se>
 
 .SH "SEE ALSO"
 dc(1)

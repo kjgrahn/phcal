@@ -27,13 +27,14 @@ EXAMPLE
 
 INSTALLATION AND REQUIREMENTS
 
-You need lex (or flex) and a C compiler; that's about it.
+Phcal is a perl script these days; you'll need a perl interpreter to use it.
+That's all.
 
-After a successful compile, install it by hand or do
+Install it by hand or do
 
 # make install
 
-This would install the executable and the man page under /usr/local.
+to install the executable and the man page under /usr/local.
 
 
 LICENSE
@@ -43,5 +44,5 @@ modern variant without a (non)-advertising clause.
 
 		-- Jörgen Grahn <jgrahn@algonet.se>
 
-$Id: README,v 1.1 2002-03-02 18:44:57 grahn Exp $
+$Id: README,v 1.2 2002-03-02 21:55:25 grahn Exp $
 $Name:  $

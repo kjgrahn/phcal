@@ -1,29 +1,13 @@
-# $Id: Makefile,v 1.3 2000-07-17 11:15:05 grahn Exp $
-
-CC = gcc
-CFLAGS = -ansi
+# $Id: Makefile,v 1.4 2002-03-02 21:55:25 grahn Exp $
 
 INSTALLBASE = /usr/local
 
-OUTS=phcal
-
-all: $(OUTS)
-
-phcal: phcal.o
-	gcc -o phcal $^ -lfl
-
-phcal.o: phcal.c
-
-phcal.c: phcal.lex
-	flex -8it phcal.lex > phcal.c
-
-install: $(OUTS) phcal.1
-	strip $(OUTS)
-	install -m755 $(OUTS) $(INSTALLBASE)/bin/
+install: phcal.pl phcal.1
+	install -m755 phcal.pl $(INSTALLBASE)/bin/phcal
 	install -m644 phcal.1 $(INSTALLBASE)/man/man1/
 
 clean:
-	rm -f core phcal phcal.c *.o
+	true
 
 love:
 	@echo "not war?"
