@@ -1,92 +1,94 @@
-.TH phcal 1 "Feb 1998"
+.\" $Id: phcal.1,v 1.6 2011-06-11 22:13:40 grahn Exp $
+.\" $Name:  $
+.
+.
+.ss 12 0
+.de BP
+.IP \\fB\\$*
+..
+.
+.
+.TH phcal 1 "JUN 2011" "PHCAL" "User Manuals"
+.
 .SH NAME
 phcal \- simple RPN calculator, with hex and decimal display
-
+.
 .SH SYNOPSIS
 .B phcal
-.I file
+.RI [ file ]
 .B ...
-
+.
 .SH DESCRIPTION
-.I phcal
-is a calculator vaguely similar to dc(1), but simpler
+.B phcal
+is a calculator vaguely similar to
+.BR dc (1),
+but simpler
 and with more bias towards bit-manipulation.
 It features:
-
-.RS
+.
+.IP \- 2m
 display of all numbers as hexadecimal and decimal, plus negative hex and decimal if
 the number can be interpreted as negative
-
+.IP \-
 32-bit integer values only
-
+.IP \-
 ten binary operators, two unary operators
-
+.IP \-
 reverse-polish notation
-.RE
-
+.
+.PP
 Numbers are entered unsigned, either as decimal, or hexadecimal using
-the $ or 0x prefix. Numbers end up on a stack, which is manipulated by
+the
+.B $
+or
+.B 0x
+prefix. Numbers end up on a stack, which is manipulated by
 the operators.
-
+.
 .PP
 Binary operators:
-.TP
-.BR + , - , * , /
+.IP "\fB+\ -\ *\ /"
 The obvious.
-
-.TP
-.BR %
+.IP "\fB%"
 Modulo.
-
-.TP
-.BR & , | , ^
+.IP "\fB&\ |\ ^"
 Bit-wise AND, OR, XOR.
-
-.TP
-.BR < , >
+.IP "\fB<\ >"
 Unsigned left and right shifts.
-
+.
 .PP
 Unary operators:
-.TP
-.BR ~
+.IP "\fB~"
 Two's complement (a little non-intuitive).
-
-.TP
-.BR !
+.IP "\fB!"
 Bit-wise inverse.
-
+.
 .PP
 Newline causes the entire stack to be printed, as hexadecimal and
 decimal. If a number can be interpreted as negative (MSB set, two's
 complement), it is also printed in that form.
-
-The special
-.B c
-operator clears the stack,
-.B d
+.PP
+The special operators
+.BP c
+clears the stack,
+.BP d
 duplicates the top value, and
-.B r
+.BP r
 swaps the two top values.
-
+.
 .SH BUGS
 Unrecognised input characters are silently ignored, instead of giving a warning.
-
 In fact, almost nothing can make
 .I phcal
 issue a warning.
-
+.PP
 Operations (especially shifts and multiplication/division) on negative
 numbers are done in a stupid manner, and the results can not always be
 trusted on all architectures.
-
-Only tested on Intel x86 and SPARC.
-.B Will
-fail to give the expected results on more exotic architectures.
-
+.
 .SH AUTHOR
 J\(:orgen Grahn
 .IR \[fo]grahn+src@snipabacken.se\[fc] .
-
+.
 .SH "SEE ALSO"
-dc(1)
+.BR dc (1).
