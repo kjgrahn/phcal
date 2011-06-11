@@ -27,7 +27,7 @@ EXAMPLE
 
 INSTALLATION AND REQUIREMENTS
 
-Phcal is a perl script these days; you'll need a perl interpreter to use it.
+Phcal is a perl script; you'll need a perl interpreter to use it.
 That's all.
 
 Install it by hand or do
@@ -42,7 +42,7 @@ LICENSE
 Phcal is copyright by me, and released under the BSD license, the
 modern variant without a (non)-advertising clause.
 
-		-- Jörgen Grahn <jgrahn@algonet.se>
+		-- Jörgen Grahn <grahn+src@snipabacken.se>
 
-$Id: README,v 1.2 2002-03-02 21:55:25 grahn Exp $
+$Id: README,v 1.3 2011-06-11 21:59:44 grahn Exp $
 $Name:  $

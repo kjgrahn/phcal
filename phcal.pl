@@ -1,9 +1,9 @@
 #!/usr/bin/perl -w  # -*- perl -*-
 #
-# $Id: phcal.pl,v 1.3 2002-09-08 20:46:30 grahn Exp $
+# $Id: phcal.pl,v 1.4 2011-06-11 21:59:44 grahn Exp $
 # $Name:  $
 #
-# Copyright (c) 2002 Jörgen Grahn <jgrahn@algonet.se>
+# Copyright (c) 2002 Jörgen Grahn <grahn+src@snipabacken.se>
 # All rights reserved.
 #
 # phcal - simple RPN calculator, with hex and decimal display
