@@ -37,11 +37,6 @@ Install it by hand or do
 to install the executable and the man page under /usr/local.
 
 
-LICENSE
-
-Phcal is copyright by me, and released under the BSD license, the
-modern variant without a (non)-advertising clause.
-
 		-- Jörgen Grahn <grahn+src@snipabacken.se>
 
 $Id: README,v 1.3 2011-06-11 21:59:44 grahn Exp $
