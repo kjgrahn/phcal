@@ -1,7 +1,3 @@
-.\" $Id: phcal.1,v 1.6 2011-06-11 22:13:40 grahn Exp $
-.\" $Name:  $
-.
-.
 .ss 12 0
 .de BP
 .IP \\fB\\$*
@@ -13,12 +9,12 @@
 .SH NAME
 phcal \- simple RPN calculator, with hex and decimal display
 .
-.SH SYNOPSIS
+.SH "SYNOPSIS"
 .B phcal
 .RI [ file ]
-.B ...
+\&...
 .
-.SH DESCRIPTION
+.SH "DESCRIPTION"
 .B phcal
 is a calculator vaguely similar to
 .BR dc (1),
@@ -27,7 +23,8 @@ and with more bias towards bit-manipulation.
 It features:
 .
 .IP \- 2m
-display of all numbers as hexadecimal and decimal, plus negative hex and decimal if
+.PD 0
+display of all numbers as hexadecimal and decimal, plus negative decimal if
 the number can be interpreted as negative
 .IP \-
 32-bit integer values only
@@ -35,6 +32,7 @@ the number can be interpreted as negative
 ten binary operators, two unary operators
 .IP \-
 reverse-polish notation
+.PD
 .
 .PP
 Numbers are entered unsigned, either as decimal, or hexadecimal using
@@ -75,16 +73,6 @@ clears the stack,
 duplicates the top value, and
 .BP r
 swaps the two top values.
-.
-.SH BUGS
-Unrecognised input characters are silently ignored, instead of giving a warning.
-In fact, almost nothing can make
-.I phcal
-issue a warning.
-.PP
-Operations (especially shifts and multiplication/division) on negative
-numbers are done in a stupid manner, and the results can not always be
-trusted on all architectures.
 .
 .SH "SEE ALSO"
 .BR dc (1).
