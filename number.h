@@ -3,6 +3,10 @@
 
 #include <iosfwd>
 
+/**
+ * A 32-bit value on the stack, with output formatting in hex, decimal
+ * and signed decimal.
+ */
 struct Number {
     unsigned val = {};
 

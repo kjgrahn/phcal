@@ -6,6 +6,10 @@
 
 #include "input.h"
 
+/**
+ * The stack of Numbers, and modifying it with additional input Tokens
+ * (numbers and operators).
+ */
 class Stack {
 public:
     void apply(const input::Token&);

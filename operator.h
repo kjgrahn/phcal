@@ -6,6 +6,9 @@
 
 class Number;
 
+/**
+ * The one-character operators which apply to the stack.
+ */
 struct Operator {
     char val = {};
 
