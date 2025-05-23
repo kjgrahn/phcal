@@ -4,7 +4,7 @@
 #include <iosfwd>
 #include <vector>
 
-class Number;
+struct Number;
 
 /**
  * The one-character operators which apply to the stack.
